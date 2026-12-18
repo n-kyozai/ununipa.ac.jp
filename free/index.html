@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>倫理学概論 まとめのテスト対策クイズ</title>
+<style>
+  :root {
+    --primary: #1a56db;
+    --primary-light: #ebf2ff;
+    --success: #0f766e;
+    --success-bg: #ecfdf5;
+    --error: #b91c1c;
+    --error-bg: #fef2f2;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --bg: #f8fafc;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    margin: 0;
+    padding: 20px;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  header h1 {
+    font-size: 1.4rem;
+    margin: 0 0 6px 0;
+    color: #111827;
+  }
+  header p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    transition: all 0.15s ease;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .section {
+    display: none;
+  }
+  .section.active {
+    display: block;
+  }
+  .word-bank {
+    background: var(--primary-light);
+    border: 1px solid #c7d7fe;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    font-size: 0.92rem;
+  }
+  .word-bank strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .q-title {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+  .q-text {
+    margin: 0 0 12px 0;
+    font-size: 0.98rem;
+  }
+  select, textarea {
+    font-family: inherit;
+    font-size: 0.95rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 8px 12px;
+    background: #fff;
+    color: var(--text);
+  }
+  select {
+    min-width: 220px;
+    max-width: 100%;
+  }
+  textarea {
+    width: 100%;
+    min-height: 110px;
+    resize: vertical;
+  }
+  .tf-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .tf-btn {
+    padding: 8px 24px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tf-btn.selected {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 16px 0 24px 0;
+  }
+  .btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-secondary {
+    background: #e5e7eb;
+    color: var(--text);
+  }
+  .btn-outline {
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .score-box {
+    display: none;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .feedback {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+  .feedback.correct {
+    display: block;
+    background: var(--success-bg);
+    border-left: 4px solid var(--success);
+  }
+  .feedback.incorrect {
+    display: block;
+    background: var(--error-bg);
+    border-left: 4px solid var(--error);
+  }
+  .feedback.info {
+    display: block;
+    background: #f3f4f6;
+    border-left: 4px solid var(--primary);
+  }
+  .meta {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  /* スマホでの閲覧・操作性最適化 */
+  @media (max-width: 640px) {
+    body {
+      padding: 10px;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    header {
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    header h1 {
+      font-size: 1.15rem;
+    }
+    header p {
+      font-size: 0.82rem;
+    }
+    .tabs {
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      width: 100%;
+      padding: 12px;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    .card {
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .word-bank {
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+    select, textarea {
+      width: 100%;
+      font-size: 16px; /* iOSの自動ズーム防止 */
+      padding: 12px;
+      min-height: 44px; /* タップしやすい高さ */
+    }
+    .tf-group {
+      gap: 10px;
+    }
+    .tf-btn {
+      flex: 1;
+      padding: 12px 0;
+      font-size: 1.2rem;
+      min-height: 48px;
+    }
+    .actions {
+      flex-direction: column;
+      gap: 8px;
+    }
+    .btn {
+      width: 100%;
+      padding: 14px;
+      font-size: 1rem;
+      min-height: 48px;
+    }
+  }
+  @media print {
+    body { background: #fff; padding: 0; font-size: 11pt; }
+    .tabs, .actions, .score-box, .no-print { display: none !important; }
+    .section { display: block !important; }
+    .card { break-inside: avoid; box-shadow: none; border-color: #999; margin-bottom: 10px; }
+    header { box-shadow: none; border-color: #999; }
+    textarea { min-height: 80px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>倫理学概論 まとめのテスト対策クイズ</h1>
+    <p>第1回〜第14回の講義資料に基づく確認問題（穴埋め10問・正誤判定5問・記述対策3問）</p>
+  </header>
+
+  <div class="tabs no-print">
+    <button class="tab-btn active" onclick="switchTab('fill')">1. 穴埋め問題（10問）</button>
+    <button class="tab-btn" onclick="switchTab('tf')">2. 正誤判定問題（5問）</button>
+    <button class="tab-btn" onclick="switchTab('essay')">3. 記述対策問題（3問）</button>
+  </div>
+
+  <!-- 1. 穴埋め問題 -->
+  <section id="tab-fill" class="section active">
+    <div class="word-bank">
+      <strong>【語群】</strong>
+      自己欺瞞 / リバタリアニズム / 土地倫理 / 自然主義的誤謬 / 自律 / 無知のヴェール / 消極的自由 / 互恵性の原理 / 最大多数の最大幸福 / 自然法
+    </div>
+    <div id="fill-score" class="score-box"></div>
+    <div id="fill-container"></div>
+    <div class="actions no-print">
+      <button class="btn btn-primary" onclick="checkFill()">穴埋め問題を採点する</button>
+      <button class="btn btn-secondary" onclick="resetFill()">リセット</button>
+    </div>
+  </section>
+
+  <!-- 2. 正誤判定問題 -->
+  <section id="tab-tf" class="section">
+    <div id="tf-score" class="score-box"></div>
+    <div id="tf-container"></div>
+    <div class="actions no-print">
+      <button class="btn btn-primary" onclick="checkTF()">正誤判定を採点する</button>
+      <button class="btn btn-secondary" onclick="resetTF()">リセット</button>
+    </div>
+  </section>
+
+  <!-- 3. 記述対策問題 -->
+  <section id="tab-essay" class="section">
+    <div id="essay-container"></div>
+  </section>
+</div>
+
+<script>
+const wordBank = [
+  "自己欺瞞", "リバタリアニズム", "土地倫理", "自然主義的誤謬", "自律",
+  "無知のヴェール", "消極的自由", "互恵性の原理", "最大多数の最大幸福", "自然法"
+];
+
+const fillQuestions = [
+  {
+    q: "問1：伝統的に【事実】から直接【価値】を導くことはできないとされており（ヒュームの定説）、両者を混同して直接結びつけてしまう過ちを「（ 1 ）」という。",
+    a: "自然主義的誤謬",
+    meta: "第2回「ヒュームの定説について解説する」／デイヴィッド・ヒューム",
+    exp: "ヒュームの定説では、「〜である（is）」という【事実】から「〜べきである（ought）」という【価値】を直接導くことはできないとされます。「子どもだから子どもらしくすべきだ」「タバコを吸いたいから吸ってよい」のように事実と価値を混同する誤りが「自然主義的誤謬」です。"
+  },
+  {
+    q: "問2：人間がつくった法である「実定法」の上位に置かれ、自然のうちに書かれた人為によらない普遍的・不変的な法を「（ 2 ）」という。",
+    a: "自然法",
+    meta: "第3回・第4回「自然法思想」／キケロ、ジョン・ロック",
+    exp: "自然法思想では、人間の手による「実定法」に対して、自然のうちに書かれた人為によらない普遍的・不変的な法である「自然法」を上位（根拠）に置きます。ロックは、自然法は誰もの生命・健康・自由・財産を害してはならないと教えるとし、実定法も自然法に一致しなければならないと論じました。"
+  },
+  {
+    q: "問3：人間の生まれながらの権利（生命・健康・自由・財産）のもとに制約のない市場を支持し、規制に反対する立場を「（ 3 ）」という。",
+    a: "リバタリアニズム",
+    meta: "第5回「リバタリアニズム」／ロバート・ノージック",
+    exp: "リバタリアニズム（自由市場主義）は、個人の生まれながらの権利（生命・健康・自由・財産）に基づき、他者の権利を侵害しない限り自分の所有物を自由に使えるとし、政府による市場規制や同意なき再分配に反対する立場です。"
+  },
+  {
+    q: "問4：ジョン・ロールズが『正義論』で提唱した思考実験において、人々に目隠しをして自分の地位や資産、能力などの個人情報を見えなくし、公平な社会の成り立ちを考えさせる装置を「（ 4 ）」という。",
+    a: "無知のヴェール",
+    meta: "第6回「ロールズの『無知のヴェール』」／ジョン・ロールズ",
+    exp: "ロールズは『正義論』において、仮想的な「原初状態」を設定し、「無知のヴェール」によって自分の社会的地位・資産・能力などを隠すことで自分本位のバイアスを排除し、誰もが公平な「正義の二原理」を採択すると論じました。"
+  },
+  {
+    q: "問5：ジャン＝ジャック・ルソーは『社会契約論』において、単なる欲望の衝動は奴隷状態であり、自分自身に課した法への服従（自己統治）こそが自由であるとし、これを「（ 5 ）」としての「自由」と位置づけた。",
+    a: "自律",
+    meta: "第8回「ルソーの『自律』について解説する」／ジャン＝ジャック・ルソー",
+    exp: "ルソーは『社会契約論』において、自分自身に課した法に従うこと（＝自己統治）を「自律」としての「自由」と捉え、主権に参加する「市民」と法に服従する「臣民」の二重の資格によって民主主義を説明しました。"
+  },
+  {
+    q: "問6：「他者から何かをしてもらったらお返しをすべき」という倫理的原則であり、何もせずに恩恵だけを受けて生きるフリーライダーを許さない社会において「働く義務」を根拠づける原理を「（ 6 ）」という。",
+    a: "互恵性の原理",
+    meta: "第9回「『互恵性』について解説する」",
+    exp: "「互恵性の原理」とは、他者から恩恵を受けたらお返しをすべきであり、何もせずに恩恵だけを受けるフリーライダーを許さないとする倫理的原則です。この原理が介在することで、「私たちが生きている（事実）」から「働かなければならない（価値）」が導かれます。"
+  },
+  {
+    q: "問7：ジャン＝ポール・サルトルは、「私はカフェのボーイである」というように自分を固定化（自己自身のモノ化）し、本来の自由と不安と責任から目をそらして生きるあり方を「（ 7 ）」と呼んだ。",
+    a: "自己欺瞞",
+    meta: "第11回「サルトルの『自由の刑に処せられている』について解説する」／ジャン＝ポール・サルトル",
+    exp: "サルトルは「実存は本質に先立つ」とし、人間はハサミのような道具と違って固定された本質を持たず、常に選択し演じる存在であるとしました。自分を「カフェの店員」などの役割に固定化（モノ化）し、自由に伴う不安や責任から逃れるあり方を「自己欺瞞」と呼びます。"
+  },
+  {
+    q: "問8：アイザイア・バーリンは『自由論』（1969）において、個人の行動・選択の自由が他人によって干渉されないことを「（ 8 ）」と定義し、より高い価値の実現のために自律的に行動する「積極的自由」と区別した。",
+    a: "消極的自由",
+    meta: "第12回「ミルの『自由主義の定義』について解説する」／アイザイア・バーリン",
+    exp: "バーリンは『自由論』（1969）で、他者から干渉されない自由を「消極的自由（Negative liberty）」、より高い価値の実現のために自律的に行動する自由を「積極的自由（Positive liberty）」として区別しました。"
+  },
+  {
+    q: "問9：功利主義の創始者ジェレミ・ベンサムは『統治論断片』において、「正邪の尺度は（ 9 ）である」という基本公理を示した。",
+    a: "最大多数の最大幸福",
+    meta: "第13回「ベンサムの『功利主義』について解説する」／ジェレミ・ベンサム",
+    exp: "ベンサムは行為の結果から道徳的正しさを判断する「帰結主義」のひとつである「功利主義」を創始し、快楽と苦痛の総和（快苦総和）を最大化すること、すなわち「最大多数の最大幸福」を正邪の尺度としました。"
+  },
+  {
+    q: "問10：アルド・レオポルドは『野生のうたが聞こえる』において、共同体という概念の限界を土壌・水・植物・動物へと拡張し、人間を土地共同体の征服者から構成員へと変える「（ 10 ）」を提唱した。",
+    a: "土地倫理",
+    meta: "第14回「『権利の拡張』について解説する」／アルド・レオポルド",
+    exp: "人間中心主義を問い直す議論の中で、レオポルドは倫理学の対象を土壌・水・植物・動物を含む自然環境全体に拡張し、共同体そのものへの尊敬を含む「土地倫理」を提唱しました。"
+  }
+];
+
+const tfQuestions = [
+  {
+    q: "問1：倫理学における「黄金律（Golden Rule）」とは、「自分がされたくないことを人にしてはいけない」という控えめなルールのことである。",
+    a: "✕",
+    meta: "第1回「倫理とは何か」／黄金律・白銀律",
+    exp: "「黄金律」ではなく「白銀律（Silver Rule）」の説明です。「黄金律（Golden Rule）」とは、「他人から自分にしてもらいたいと思うような行為を、人に対してもせよ」という積極的な行動を促す原則を指します。"
+  },
+  {
+    q: "問2：ジョン・ロールズの『正義論』における「格差原理」とは、社会全体の幸福の総和が最大化される限り、最も恵まれない人々の状況が悪化しても社会的・経済的不平等は許容されるという原理である。",
+    a: "✕",
+    meta: "第6回・第7回「無知のヴェール」「格差原理」／ジョン・ロールズ",
+    exp: "「最も恵まれない人々の状況が悪化しても〜許容される」が誤りです。ロールズの「格差原理」とは、社会的・経済的な不平等（格差）が「最も不利な（最も恵まれない）人々の最大の利益となるように」配置される場合にのみ不平等を許容する原理です。"
+  },
+  {
+    q: "問3：第10回の授業では、AIやロボットによって人間が「労働」から解放されたとき、人間は創造的活動に携わり理性を働かせ続ける「自由人化する人」と、欲求の満足のみを求め理性を放棄する「動物化する人」の分岐点に立つと整理されている。",
+    a: "◯",
+    meta: "第10回「マルクーゼの『労働』と『遊び』について解説する」／AIによる労働からの解放",
+    exp: "AIやロボットによって苦役としての「労働」から解放された人間は、政治や学芸などの創造的活動に携わり理性を働かせ続ける「自由人化する人」になるか、欲求の満足のみを求め理性を放棄する「動物化する人」になるかの分岐点に立つと整理されています。"
+  },
+  {
+    q: "問4：ジャン＝ポール・サルトルの考える「責任」とは、自分が選択した行為の結果に対する責任のみを指し、世界の枠組みを変えることに参加している「今」に対する責任ではない。",
+    a: "✕",
+    meta: "第11回「サルトルの『自由の刑に処せられている』について解説する」／ジャン＝ポール・サルトル",
+    exp: "「結果に対する責任のみを指し〜責任ではない」が誤りです。サルトルの考える「責任」とは、結果に対する責任ではなく、「世界の枠組みを変えることに参加している今に対する責任」を意味します。"
+  },
+  {
+    q: "問5：ピーター・シンガーはベンサムの功利主義に基づき「動物の解放」を唱え、苦痛を感じる能力のある動物への道徳的配慮を訴えたが、『実践の倫理』では意識はあるがパーソンではない魚には生きる権利は認められないとしており、完全な「動物平等論」ではない。",
+    a: "◯",
+    meta: "第14回「『権利の拡張』について解説する」／ピーター・シンガー",
+    exp: "シンガーはベンサムの功利主義に基づき種差別主義を批判しましたが、『実践の倫理』では魚について意識はあるがパーソンではないため生きる権利は認められない（「クラス差別主義」）としており、すべての動物を平等に扱う「動物平等論」ではありません。"
+  }
+];
+
+const essayQuestions = [
+  {
+    title: "問1（移植外科医デイヴィッド／サバイバル・ロッタリー）",
+    meta: "第1回「倫理とは何か」・第13回「ベンサムの功利主義」",
+    q: "第1回の思考実験「移植外科医デイヴィッド」（1人の健康な人を殺して5人の患者を救うか、1人を殺さず5人を死なせるか）および第13回の「サバイバル・ロッタリー」の思考実験を踏まえ、「1人を殺して複数人を救う」立場と「1人を殺さず複数人を死なせる」立場のそれぞれについて、根拠となる倫理的原理・理由を説明しなさい。",
+    points: "<strong>「1人を殺して複数人を救う」立場の根拠：</strong>行為の結果から正しさを判断する「帰結主義」、およびベンサムの「功利主義（最大多数の最大幸福＝快苦総和の最大化）」に基づきます。1人の犠牲によって5人（あるいは複数人）を救う方が、生存数や全体の幸福量が大きくなると判断します。また、ジョン・ハリスの「サバイバル・ロッタリー」では、「生存率を最大にする」を正義とし、救える場合に何もしない「見殺し」と「殺すこと」の区別は明確ではないと指摘されます。<br><br><strong>「1人を殺さず複数人を死なせる」立場の根拠：</strong>無関係な健康な人の「生きる権利」を侵害してはならないという原則や、例外的にでも1人を殺すことを許せば、「いつ自分も臓器のために殺されるかわからない」という恐怖・不信感が社会に蔓延し、医療制度や社会への信頼が崩壊して長期的な社会全体の効用（幸福度）が著しく損なわれるという長期的ルールの観点に基づきます。"
+  },
+  {
+    title: "問2（余剰の富と格差の是正）",
+    meta: "第5回「リバタリアニズム」・第6回「ロールズの無知のヴェール」",
+    q: "第5回の質問「余剰の富を独占してはいけないのか？」および第6回の質問「格差は是正されなければならないか？」について、「リバタリアニズム（ノージック）」の立場と、「ロックの自然法思想」または「リベラリズム（ロールズ）」の立場では、それぞれどのような理由・根拠からどのような結論を導くか、対比して説明しなさい。",
+    points: "<strong>リバタリアニズム（ノージック）の立場：</strong>人間が生まれながらに持つ生命・健康・自由・財産などの権利を重視し、初期財産と移転が公正であれば、自由な市場から生じた分配は不平等であっても公正であると考えます。そのため、国家が個人の同意なしに財産を取り上げて再分配することは認められず、「余剰の富を独占してもよい」という結論になります。<br><br><strong>ロックの自然法思想：</strong>『国家統治論』において、富裕者は極度の欠乏に陥った貧困者に余剰財産を与える「慈愛の義務」を負い、貧困者には生きるためにそれを要求する「慈愛の権利」があるとするため、「余剰の富を独占してはならない」と結論づけます。<br><br><strong>リベラリズム（ロールズ）：</strong>「無知のヴェール」に覆われた原初状態では誰もが不利な立場になる可能性を想定するため、全員一致で「正義の二原理」が選ばれます。その第2原理である「格差原理（最も不利な人々の最大の利益となるように格差を配置する）」および「機会均等原理」を根拠に、政府による再分配を通じて格差は是正されるべきだと結論づけます。"
+  },
+  {
+    title: "問3（働く義務とベーシック・インカム）",
+    meta: "第9回「互恵性」・第10回「マルクーゼの『労働』と『遊び』」",
+    q: "第9回の質問「私たちはなぜ働くのか？（ニートは許されないのか？）」および第10回の質問「ベーシック・インカムという考えに賛成か？」を踏まえ、「互恵性の原理」が働く義務をどのように根拠づけているか、その原理が抱える問題点（アンペイドワーク等）は何か、そしてベーシック・インカムがそれをどう変える可能性があるかを説明しなさい。",
+    points: "<strong>互恵性の原理による根拠づけ：</strong>「他者から何かをしてもらったらお返しをすべき（フリーライダーを許さない）」という「互恵性の原理」を介在させることで、生きている限り誰もが社会に貢献して働くべきだという義務（働かざる者食うべからず）が根拠づけられます。<br><br><strong>互恵性の原理の問題点：</strong>①働きたくても働けない人、および②家事労働や家族介護などの「アンペイドワーク（無償労働）」を強いられている人が、他者の収入に頼らざるを得ない「経済的依存状態」に置かれます。その結果、負い目や恥辱を抱き、自らの生き方を選択する「実質的な自由」をもてない生きづらさが生まれます。<br><br><strong>ベーシック・インカム（BI）による変化：</strong>就労や資産の有無にかかわらず最低限の所得を無条件に給付するBIを導入することで、「労働と所得」を切り離すことができます。これにより、経済的依存状態や実質的自由の欠如を緩和し、生活の不安なく自由な選択や創造的活動（マルクーゼのいう「遊び」としての活動）に向かう土台をつくる可能性が議論されます。"
+  }
+];
+
+function switchTab(id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const map = { fill: 0, tf: 1, essay: 2 };
+  document.querySelectorAll('.tab-btn')[map[id]].classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+
+function renderFill() {
+  const c = document.getElementById('fill-container');
+  c.innerHTML = fillQuestions.map((item, i) => `
+    <div class="card">
+      <p class="q-text">${item.q}</p>
+      <select id="fill-ans-${i}">
+        <option value="">-- 選択してください --</option>
+        ${wordBank.map(w => `<option value="${w}">${w}</option>`).join('')}
+      </select>
+      <div id="fill-fb-${i}" class="feedback"></div>
+    </div>
+  `).join('');
+}
+
+function checkFill() {
+  let score = 0;
+  fillQuestions.forEach((item, i) => {
+    const val = document.getElementById(`fill-ans-${i}`).value;
+    const fb = document.getElementById(`fill-fb-${i}`);
+    if (val === item.a) {
+      score++;
+      fb.className = 'feedback correct';
+      fb.innerHTML = `<strong>正解！</strong>（${item.a}）<div class="meta">${item.meta}</div>${item.exp}`;
+    } else {
+      fb.className = 'feedback incorrect';
+      fb.innerHTML = `<strong>不正解</strong>（正解：${item.a}）<div class="meta">${item.meta}</div>${item.exp}`;
+    }
+  });
+  const sb = document.getElementById('fill-score');
+  sb.style.display = 'block';
+  sb.textContent = `スコア：${score} / ${fillQuestions.length} 問正解`;
+}
+
+function resetFill() {
+  document.getElementById('fill-score').style.display = 'none';
+  renderFill();
+}
+
+const tfAnswers = {};
+function renderTF() {
+  const c = document.getElementById('tf-container');
+  c.innerHTML = tfQuestions.map((item, i) => `
+    <div class="card">
+      <p class="q-text">${item.q}</p>
+      <div class="tf-group no-print">
+        <button class="tf-btn" id="tf-btn-${i}-o" onclick="selectTF(${i}, '◯')">◯</button>
+        <button class="tf-btn" id="tf-btn-${i}-x" onclick="selectTF(${i}, '✕')">✕</button>
+      </div>
+      <div id="tf-fb-${i}" class="feedback"></div>
+    </div>
+  `).join('');
+}
+
+function selectTF(i, val) {
+  tfAnswers[i] = val;
+  document.getElementById(`tf-btn-${i}-o`).classList.toggle('selected', val === '◯');
+  document.getElementById(`tf-btn-${i}-x`).classList.toggle('selected', val === '✕');
+}
+
+function checkTF() {
+  let score = 0;
+  tfQuestions.forEach((item, i) => {
+    const val = tfAnswers[i];
+    const fb = document.getElementById(`tf-fb-${i}`);
+    if (val === item.a) {
+      score++;
+      fb.className = 'feedback correct';
+      fb.innerHTML = `<strong>正解！</strong>（答え：${item.a}）<div class="meta">${item.meta}</div>${item.exp}`;
+    } else {
+      fb.className = 'feedback incorrect';
+      fb.innerHTML = `<strong>不正解</strong>（正解：${item.a}）<div class="meta">${item.meta}</div>${item.exp}`;
+    }
+  });
+  const sb = document.getElementById('tf-score');
+  sb.style.display = 'block';
+  sb.textContent = `スコア：${score} / ${tfQuestions.length} 問正解`;
+}
+
+function resetTF() {
+  Object.keys(tfAnswers).forEach(k => delete tfAnswers[k]);
+  document.getElementById('tf-score').style.display = 'none';
+  renderTF();
+}
+
+function renderEssay() {
+  const c = document.getElementById('essay-container');
+  c.innerHTML = essayQuestions.map((item, i) => `
+    <div class="card">
+      <div class="q-title">${item.title}</div>
+      <div class="meta">${item.meta}</div>
+      <p class="q-text">${item.q}</p>
+      <textarea placeholder="【事実】・【理由・根拠（原理・原則）】・【価値（結論）】の構造を意識してメモしてみましょう..."></textarea>
+      <div style="margin-top:10px;" class="no-print">
+        <button class="btn btn-outline" onclick="toggleEssay(${i})">解答のポイントを表示 / 非表示</button>
+      </div>
+      <div id="essay-fb-${i}" class="feedback">${item.points}</div>
+    </div>
+  `).join('');
+}
+
+function toggleEssay(i) {
+  const fb = document.getElementById(`essay-fb-${i}`);
+  if (fb.classList.contains('info')) {
+    fb.className = 'feedback';
+  } else {
+    fb.className = 'feedback info';
+  }
+}
+
+renderFill();
+renderTF();
+renderEssay();
+</script>
+</body>
+</html>
